@@ -1,48 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Meal Planner</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="project.css" />
+    </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meal Planner</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="project.css">
-</head>
-
-<body>
-    <!-- Header -->
-    <div class="bg-color">
-        <div class="container d-flex flex-column align-items-center ">
-            <h1>Meal Planner</h1>
-            <p>Find meals and plan your week</p>
-            <div class="input-group mb-3 w-50">
-                <input type="text" class="form-control" placeholder="Search Meal" aria-label=""
-                    aria-describedby="button-addon1">
-                <button class="btn btn-design" type="button" id="button-addon1">Search</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Body -->
-
-    <div class="main d-flex justify-content-center">
-        <div class="container row">
-            <div class="row col-8" id="meal-container">
-            </div>
-            <div class="col-4 mt-3">
-                <div class="card">
-                    <div class="p-3 d-flex justify-content-between">
-                        <h5 class="card-title">Card title</h5>
-                        <div id="meal-count">10</div>
-                    </div>
-                    <ul class="list-group list-group-flush" id="meal-plan">
-                    </ul>
+    <body>
+        <!-- Header -->
+        <div class="bg-color py-3">
+            <div class="container d-flex flex-column align-items-center">
+                <h1>Meal Planner</h1>
+                <p>Find meals and plan your week</p>
+                <div class="input-group mb-3 w-50">
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Search Meal"
+                        aria-label=""
+                        aria-describedby="button-addon1"
+                    />
+                    <button
+                        class="btn btn-design"
+                        type="button"
+                        id="button-addon1"
+                    >
+                        Search
+                    </button>
                 </div>
             </div>
         </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="project.js"></script>
-</body>
 
+        <!-- Body -->
+
+        <div class="main d-flex justify-content-center">
+            <div
+                class="container row flex-column-reverse flex-md-row align-items-center align-items-md-start"
+            >
+                <div class="row col-md-8" id="meal-container"></div>
+                <div class="col-md-4 mt-3 sticky-top">
+                    <div class="card">
+                        <div class="p-3 d-flex justify-content-between">
+                            <h5 class="card-title">My Plan</h5>
+                            <div id="meal-count">2/5</div>
+                        </div>
+                        <ul
+                            class="list-group list-group-flush"
+                            id="meal-plan"
+                        ></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="project.js"></script>
+    </body>
 </html>
