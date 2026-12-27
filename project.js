@@ -36,7 +36,7 @@ const showMeals = (meals) => {
         <p class="card-text text-secondary">${meal.strInstructions.slice(0, 30)}...</p>
         <div class="btns mt-auto">
         <button type="button" class="btn add-btn btn-sm">Add to plan</button>
-        <button type="button" class="btn details-btn btn-sm">Details</button>
+        <button type="button" class="btn details-btn btn-sm" data-bs-toggle="modal" data-bs-target="#details-modal">Details</button>
         </div>
       </div>
     </div>
@@ -47,13 +47,13 @@ const showMeals = (meals) => {
         alert("You already selected maximum meals.");
         return;
       }
-      console.log(e);
       e.target.textContent = "Added";
       e.target.disabled = true;
       addMeal(meal, e.target);
-      console.log(e);
     });
-
+    div
+      .querySelector(".details-btn")
+      .addEventListener("click", () => mealDetails(meal));
     mealContainer.append(div);
   });
 };
@@ -89,7 +89,19 @@ document.getElementById("meal-plan").addEventListener("click", (e) => {
     mealCount--;
     document.getElementById("selected-meal").textContent = `${mealCount}`;
   }
-  console.log(e);
 });
+
+const mealDetails = (meal) => {
+  document.getElementById("exampleModalLabel").textContent = `${meal.strMeal}`;
+  document.getElementById("modal-body").innerHTML = `
+  <img src="${meal.strMealThumb}" class="img-fluid rounded mb-3" alt="${meal.strMeal}">
+    <p><b>Category:</b> ${meal.strCategory}</p>
+    <p><b>Area:</b> ${meal.strArea}</p>
+    <p><b>Country:</b> ${meal.strCountry}</p>
+    <p><b>Ingredient 1:</b> ${meal.strIngredient1}</p>
+    <p><b>Ingredient 2:</b> ${meal.strIngredient2}</p>
+    <p><b>Instructions:</b> ${meal.strInstructions}</p>
+  `;
+};
 
 loadMeals(API + "?s=chicken");
