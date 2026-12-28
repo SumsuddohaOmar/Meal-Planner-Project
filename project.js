@@ -4,6 +4,21 @@ let mealCount = 0;
 const maxMeal = 5;
 document.getElementById("max-meal").textContent = maxMeal;
 
+const search = () => {
+  const text = document.getElementById("search").value.trim();
+  if (text === "") {
+    loadMeals(API + "?s=chicken");
+  } else if (text.length === 1) {
+    loadMeals(API + "?f=" + text);
+  } else {
+    loadMeals(API + "?s=" + text);
+  }
+};
+document.getElementById("button-addon1").addEventListener("click", search);
+document.getElementById("button-addon1").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") search();
+});
+
 const loadMeals = (url) => {
   fetch(url)
     .then((res) => {
@@ -19,9 +34,15 @@ const loadMeals = (url) => {
 };
 
 const showMeals = (meals) => {
+  const mealContainer = document.getElementById("meal-container");
+  const notFound = document.getElementById("not-found");
+  mealContainer.innerHTML = "";
+  if (!Array.isArray(meals)) {
+    notFound.classList.remove("d-none");
+    return;
+  }
+  notFound.classList.add("d-none");
   meals.forEach((meal) => {
-    const mealContainer = document.getElementById("meal-container");
-
     const div = document.createElement("div");
     div.className = "mt-3 col-md-6 col-lg-4";
     div.innerHTML = `
